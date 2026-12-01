@@ -1,0 +1,33 @@
+# Only for testing and linting this repo. The probes are the CWL files in <domain>/ (e.g. eo/pixel-count.cwl):
+# each is self-contained, a runner needs nothing from here.
+
+[project]
+name = "parametric-dependency-probes"
+version = "0.0.0"
+description = "Test setup of the probes; the probes themselves are self-contained CWL files in <domain>/"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "cwltool>=3.1",
+    "fiona>=1.10.1",
+    "numpy>=2.5.5",
+    "pytest>=8",
+    "pytest-xdist>=3.8.0",
+    "rasterio>=1.5.2",
+    "ruff>=0.14",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-n auto"  # -n0 to debug
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
