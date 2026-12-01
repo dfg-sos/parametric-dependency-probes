@@ -36,7 +36,7 @@ RUNS = [  # one test_probe_value per probe and case; id: its name in pytest's ou
 
 # CWL
 CWLTOOL = shutil.which("cwltool") or "cwltool"
-NUMBERS = ("int", "long", "float", "double") # Allowed return types of every probe
+NUMBERS = ("int", "long", "float", "double")  # Allowed return types of every probe
 
 
 @functools.cache
