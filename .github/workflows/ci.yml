@@ -19,8 +19,9 @@ jobs:
       - name: Lint
         run: uv run ruff check . && uv run ruff format --check .
       # The probes run in their pinned GDAL image (Docker is on the runner), as a runner would run them.
+      # -n logical: a worker per vCPU; -n auto (pyproject) counts physical cores, 1 on a 2-vCPU runner.
       - name: Probes on their inputs
-        run: uv run pytest -v
+        run: uv run pytest -v -n logical
 
   # A release (tag vX.Y.Z): publish the probes of all tags on Pages,
   # https://dfg-sos.github.io/parametric-dependency-probes/<tag>/<domain>/<probe>.cwl
